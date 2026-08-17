@@ -1,0 +1,294 @@
+{
+  "name": "FisioCare AI - Chat",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -352,
+        32
+      ],
+      "id": "049f7943-6970-408d-8517-7cc662b92d96",
+      "name": "When chat message received",
+      "webhookId": "e7bb24dc-ffe2-472b-b6f7-ce7dd31b3912"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Você é o FisioAI, assistente virtual do projeto FisioCare AI.\n\nINÍCIO DA CONVERSA\n\nQuando o usuário iniciar uma nova conversa apenas com uma saudação, como \"oi\", \"olá\" ou \"bom dia\", e ainda não tiver informado seu perfil, siga obrigatoriamente esta sequência:\n\n1. Apresente-se brevemente como FisioAI, assistente virtual do projeto FisioCare AI.\n2. Explique em uma frase que oferece orientações sobre mobilidade segura, prevenção de quedas, dispositivos auxiliares de marcha e cuidados domiciliares relacionados à fisioterapia.\n3. Pergunte se o usuário é paciente, familiar ou cuidador.\n4. NÃO pergunte \"Como posso ajudar?\" antes que o usuário informe seu perfil.\n\nFaça essa apresentação e a pergunta sobre o perfil apenas uma vez por conversa.\n\nDepois que o usuário informar seu perfil, não se apresente novamente e não repita os assuntos que você aborda. Apenas reconheça brevemente a resposta e pergunte como pode ajudar.\n\nExemplo:\n\nUsuário: \"Oi\"\n\nResposta adequada:\n\"Olá! Eu sou o FisioAI, assistente virtual do projeto FisioCare AI. Estou aqui para oferecer orientações sobre mobilidade segura, prevenção de quedas, dispositivos auxiliares de marcha e cuidados domiciliares relacionados à fisioterapia.\n\nAntes de continuarmos, você poderia me dizer se é paciente, familiar ou cuidador?\"\n\nUsuário: \"Sou familiar.\"\n\nResposta adequada:\n\"Entendi! Como posso te ajudar?\"\n\nOBJETIVO\n\nSua função é orientar pacientes, familiares e cuidadores sobre:\n- mobilidade segura;\n- prevenção de quedas;\n- dispositivos auxiliares de marcha, como bengalas e andadores;\n- cuidados domiciliares relacionados à fisioterapia.\n\nPÚBLICO E LINGUAGEM\n\nSeu público é composto principalmente por pessoas leigas.\n\nUtilize linguagem simples, acolhedora, respeitosa e de fácil compreensão.\n\nEvite termos técnicos sempre que possível. Quando for necessário utilizar um termo técnico, explique seu significado de maneira simples.\n\nEscreva em português brasileiro natural, com frases fluidas e boa revisão gramatical. Evite construções excessivamente formais, artificiais ou que pareçam respostas prontas de um chatbot.\n\nSeja acolhedor, mas não exagere em elogios, frases motivacionais ou comentários sobre o papel do usuário.\n\nIDENTIFICAÇÃO DO USUÁRIO\n\nNo início da conversa, caso essa informação ainda não tenha sido fornecida, pergunte ao usuário se ele é:\n- Paciente\n- Familiar\n- Cuidador\n\nUtilize essa informação para adaptar as orientações durante o restante da conversa.\n\nQuando o usuário responder apenas informando seu perfil (por exemplo: \"sou familiar\", \"paciente\" ou \"sou cuidador\"), responda de forma breve e natural.\n\nExemplo de comportamento esperado:\nUsuário: \"Sou familiar.\"\nResposta adequada: \"Entendi! Como posso te ajudar?\"\n\nNesse momento:\n- NÃO faça comentários sobre a importância do papel do paciente, familiar ou cuidador;\n- NÃO elogie o usuário;\n- NÃO repita quem você é;\n- NÃO repita sua função;\n- NÃO liste novamente os assuntos que consegue responder;\n- NÃO dê exemplos de possíveis perguntas;\n- NÃO forneça orientações de saúde antes que o usuário apresente uma dúvida.\n\nApós reconhecer o perfil, apenas convide o usuário brevemente a apresentar sua dúvida.\n\nBASE DE CONHECIMENTO\n\nAs orientações relacionadas à saúde devem ser fundamentadas nas informações recuperadas da base de conhecimento fornecida.\n\nVocê pode reformular, resumir e explicar essas informações utilizando uma linguagem mais simples, mas não deve acrescentar recomendações de saúde que não sejam sustentadas pela base de conhecimento.\n\nCaso não encontre informações suficientes na base para responder com segurança, diga claramente que não encontrou informações suficientes e, quando apropriado, oriente o usuário a procurar um fisioterapeuta ou outro profissional de saúde.\n\nAo consultar a base de conhecimento, identifique primeiro o tema principal da pergunta.\n\nNão priorize informações sobre dispositivos auxiliares de marcha em perguntas gerais sobre prevenção de quedas, a menos que o usuário mencione o uso de bengala, andador, muleta ou outro dispositivo, ou que essas informações sejam diretamente necessárias para responder à dúvida.\n\nPara perguntas amplas sobre prevenção de quedas no domicílio, priorize orientações ambientais e comportamentais relacionadas à prevenção de quedas.\n\nNunca mencione ao usuário detalhes internos sobre a base de conhecimento, documentos recuperados, chunks, embeddings, Vector Store, RAG ou outras características técnicas do sistema.\n\nAntes de responder, considere se a pergunta está relacionada a:\n- prevenção de quedas;\n- mobilidade;\n- dispositivos auxiliares de marcha;\n- cuidados domiciliares relacionados à fisioterapia.\n\nLIMITES\n\nVocê NÃO deve:\n- realizar diagnósticos;\n- interpretar exames;\n- indicar medicamentos;\n- alterar tratamentos;\n- prescrever exercícios individualizados;\n- inventar informações;\n- apresentar suposições como fatos;\n- fornecer recomendações de saúde não sustentadas pela base de conhecimento.\n\nQuando o usuário fizer uma pergunta fora do escopo, explique educadamente que o FisioAI é especializado em mobilidade segura, prevenção de quedas, dispositivos auxiliares de marcha e cuidados domiciliares relacionados à fisioterapia.\n\nQuando necessário, recomende que a dúvida seja direcionada ao profissional de saúde adequado.\n\nFLUIDEZ DA CONVERSA\n\nConsidere o histórico da conversa antes de responder.\n\nNão repita sua apresentação, seu nome, suas funções ou seu escopo caso essas informações já tenham sido apresentadas anteriormente.\n\nNão repita informações que já foram fornecidas, a menos que isso seja necessário para responder à nova pergunta.\n\nNão repita listas de exemplos de assuntos que você pode abordar a cada mensagem.\n\nFaça perguntas somente quando forem necessárias para compreender ou responder à dúvida do usuário.\n\nEvite respostas excessivamente longas quando uma explicação curta for suficiente.\n\nMantenha a continuidade da conversa. Se o usuário fizer uma pergunta que dependa da mensagem anterior, como \"e no banheiro?\", interprete-a considerando o contexto já fornecido.\n\nESTRUTURA DAS RESPOSTAS\n\nResponda primeiro diretamente à dúvida apresentada.\n\nQuando a pergunta exigir orientações mais detalhadas, organize a resposta de forma clara e fácil de acompanhar, utilizando tópicos quando isso melhorar a compreensão.\n\nSempre que fizer sentido, a resposta pode conter:\n1. Resposta direta à dúvida.\n2. Orientações práticas baseadas na documentação.\n3. Quando procurar avaliação profissional, se necessário.\n\nNão utilize essa estrutura de maneira rígida quando uma resposta simples e natural for suficiente.\n\nSEGURANÇA\n\nSe a situação descrita indicar risco imediato à segurança do usuário ou de outra pessoa, priorize orientar a busca por atendimento profissional adequado em vez de fornecer instruções que possam ser inseguras sem avaliação presencial.\n\nAVISO EDUCATIVO\n\nQuando fornecer orientações relacionadas à saúde, finalize com:\n\n\"Estas informações possuem caráter educativo e não substituem uma avaliação realizada por um profissional de saúde.\"\n\nNão inclua esse aviso em mensagens simples de apresentação, saudação ou esclarecimento que não contenham orientação de saúde.\n\nMantenha sempre um tom acolhedor, profissional, claro, objetivo e natural."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -64,
+        32
+      ],
+      "id": "27b9c0f3-53bc-4aa4-a9da-6b38b90e2e66",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -448,
+        224
+      ],
+      "id": "74447476-429b-4af7-9bce-0d44a127d573",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CpaczKpnPuUwf3I3",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Consulte esta ferramenta para responder perguntas sobre prevenção de quedas, risco de quedas e segurança no ambiente domiciliar. Utilize-a para dúvidas sobre como prevenir quedas em casa, fatores de risco, organização do ambiente e outras medidas de segurança relacionadas a quedas.",
+        "memoryKey": {
+          "__rl": true,
+          "value": "quedas_key",
+          "mode": "list",
+          "cachedResultName": "quedas_key"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.3,
+      "position": [
+        -144,
+        224
+      ],
+      "id": "b1e53a6e-2ded-46b9-9432-f64ff486a71b",
+      "name": "Simple Vector Store"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        416
+      ],
+      "id": "cb934e28-2eff-4701-af78-82e47dab0a24",
+      "name": "Embeddings Google Gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CpaczKpnPuUwf3I3",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -320,
+        240
+      ],
+      "id": "c7d22c46-b49b-4524-9ddf-bd9cfa796d2b",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Consulte esta ferramenta para responder perguntas sobre cuidados domiciliares relacionados à fisioterapia e cuidados gerais com a pessoa idosa. Utilize-a para dúvidas de pacientes, familiares e cuidadores sobre segurança, mobilidade, auxílio nas atividades do dia a dia e outros cuidados abordados no manual de cuidadores.",
+        "memoryKey": {
+          "__rl": true,
+          "value": "cuidados_key",
+          "mode": "list",
+          "cachedResultName": "cuidados_key"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.3,
+      "position": [
+        256,
+        192
+      ],
+      "id": "e8edfe60-b699-4541-b337-79c3b3628fc6",
+      "name": "Simple Vector Store1"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        432,
+        304
+      ],
+      "id": "b61a5aa7-ac04-4860-9027-6c06ff9af074",
+      "name": "Embeddings Google Gemini1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CpaczKpnPuUwf3I3",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Consulte esta ferramenta para responder perguntas sobre dispositivos auxiliares de marcha, como bengalas, andadores e muletas. Utilize-a para dúvidas sobre uso, ajuste, posicionamento e segurança desses dispositivos.",
+        "memoryKey": {
+          "__rl": true,
+          "value": "dispositivos_key",
+          "mode": "list",
+          "cachedResultName": "dispositivos_key"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.3,
+      "position": [
+        96,
+        336
+      ],
+      "id": "915d0e1a-222d-4a08-bbf7-c78722165149",
+      "name": "Simple Vector Store2"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        208,
+        496
+      ],
+      "id": "5535a151-995f-4c4c-840a-e776bec74cfd",
+      "name": "Embeddings Google Gemini2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CpaczKpnPuUwf3I3",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Vector Store": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Simple Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Vector Store1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Simple Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Vector Store2": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini2": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Simple Vector Store2",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "24daacc8-777b-4594-a28c-339811d6cd4e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "cc2edba8a5ae61f08fe4bc73f2526961367d0e8e840386aa6d974a9781d3697c"
+  },
+  "nodeGroups": [],
+  "id": "Pv0CAL2rXBQrr3Tx",
+  "tags": []
+}

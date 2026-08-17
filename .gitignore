@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+
+# Variáveis de ambiente e credenciais
+.env
+.env.*
+*.key
+
+# VS Code
+.vscode/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
