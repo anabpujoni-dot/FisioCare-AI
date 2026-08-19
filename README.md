@@ -251,3 +251,29 @@ flowchart TD
 ```
 
 Durante a indexação, os documentos são divididos em chunks e transformados em embeddings. Durante a conversa, o AI Agent seleciona uma ou mais bases temáticas de acordo com a pergunta, recupera os trechos relevantes e utiliza essas informações como contexto para gerar a resposta.
+
+## Evidências de funcionamento
+
+### Workflow da base de conhecimento
+
+O workflow de preparação da base processa os documentos e armazena os conteúdos em três bases vetoriais temáticas.
+
+![Workflow da base de conhecimento](assets/workflow_base_conhecimento.png)
+
+### Workflow do FisioAI
+
+O workflow de chat integra o AI Agent ao Google Gemini, à memória da conversa e às bases vetoriais utilizadas para recuperação das informações.
+
+![Workflow do FisioAI](assets/workflow_chat.png)
+
+### Interação com o usuário
+
+Ao iniciar uma nova conversa, o FisioAI se apresenta e identifica se está conversando com um paciente, familiar ou cuidador.
+
+![Apresentação do FisioAI](assets/chat_apresentacao.png)
+
+### Exemplo de resposta utilizando a base de conhecimento
+
+No exemplo abaixo, o FisioAI responde a uma dúvida sobre o uso correto da bengala utilizando as informações recuperadas da base de dispositivos auxiliares de marcha.
+
+![Exemplo de resposta do FisioAI](assets/chat_dispositivo_marcha.png)
