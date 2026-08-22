@@ -277,3 +277,19 @@ Ao iniciar uma nova conversa, o FisioAI se apresenta e identifica se está conve
 No exemplo abaixo, o FisioAI responde a uma dúvida sobre o uso correto da bengala utilizando as informações recuperadas da base de dispositivos auxiliares de marcha.
 
 ![Exemplo de resposta do FisioAI](assets/chat_dispositivo_marcha.png)
+
+## Deploy
+
+O FisioCare AI foi implantado na Railway utilizando n8n e PostgreSQL.
+
+O FisioAI está disponível por meio de um chat público, permitindo que o agente seja testado diretamente pelo navegador.
+
+**Acesse o FisioAI:** [Abrir chat público do FisioAI](https://n8n-production-4ef8.up.railway.app/webhook/e7bb24dc-ffe2-472b-b6f7-ce7dd31b3912/chat)
+
+### Exemplo do chat público em funcionamento
+
+![FisioAI - início da conversa](assets/chat_publico_1.png)
+
+![FisioAI - resposta sobre prevenção de quedas](assets/chat_publico_2.png)
+
+![FisioAI - continuação da resposta](assets/chat_publico_3.png)
